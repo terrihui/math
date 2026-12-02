@@ -3,271 +3,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dynamic Math Solution</title>
-
+<title>Interactive Math Presentation</title>
 <script>
-  window.MathJax = {
-    tex: { inlineMath: [['\\(', '\\)']] }
-  };
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
 <style>
   :root {
-    --bg: #0f172a;
-    --card: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --border: #e2e8f0;
+    --bg: #1a202c;
+    --grid: #2d3748;
+    --text: #e2e8f0;
+    --highlight: #fbbf24;
+    --box-bg: #fde68a;
   }
 
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    background: var(--bg);
     color: var(--text);
-  }
-
-  .card {
-    width: min(720px, 100%);
-    background: var(--card);
-    border-radius: 24px;
-    padding: 32px;
-    box-shadow: 0 24px 60px rgba(0,0,0,.35);
-  }
-
-  h1 {
-    margin: 0 0 6px;
-    font-size: clamp(22px, 4vw, 32px);
-  }
-
-  .sub {
-    margin: 0 0 24px;
-    color: var(--muted);
-    font-size: 15px;
-  }
-
-  .progress {
-    height: 8px;
-    background: #e2e8f0;
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 24px;
-  }
-
-  #bar {
-    height: 100%;
-    width: 0;
-    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-    border-radius: inherit;
-    transition: width .35s ease;
-  }
-
-  .step {
-    min-height: 120px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    height: 100vh;
     display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* 顶部工具栏 */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 24px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--grid);
+  }
+  
+  .top-bar .pill {
+    background: var(--grid);
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: var(--highlight);
+  }
+
+  /* 主展示区 */
+  .main-content {
+    flex: 1;
+    display: flex;
+    position: relative;
+    /* 绘制网格背景 */
+    background-image: 
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* 左侧文字 */
+  .text-panel {
+    width: 50%;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .text-panel h2 {
+    font-size: 16px;
+    color: #a0aec0;
+    font-weight: normal;
+    margin-bottom: 10px;
+  }
+
+  .text-panel h1 {
+    font-size: 56px;
+    color: #fff;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+  }
+
+  /* 右侧图形 */
+  .visual-panel {
+    width: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
     align-items: center;
-    padding: 22px;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    background: #f8fafc;
-    font-size: clamp(17px, 2.5vw, 21px);
-    line-height: 1.6;
   }
 
-  .step.fade {
-    animation: fadeUp .35s ease;
+  svg {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    overflow: visible;
   }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: translateY(0); }
+  /* 底部控制栏 */
+  .bottom-bar {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--grid);
+  }
+
+  .progress-track {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: #718096;
+  }
+
+  .progress-track span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  .progress-track span.active {
+    color: var(--highlight);
+  }
+
+  .progress-track span::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    background: transparent;
+  }
+
+  .progress-track span.active::before {
+    background: var(--highlight);
   }
 
   .controls {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 22px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
   }
 
   button {
-    border: 1px solid var(--border);
-    background: #fff;
-    color: var(--text);
-    padding: 12px 10px;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
+    background: var(--grid);
+    border: none;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
     cursor: pointer;
-    transition: .2s;
+    font-size: 16px;
+    transition: 0.2s;
   }
 
-  button:hover:not(:disabled) {
-    border-color: var(--primary);
-    color: var(--primary);
-    transform: translateY(-1px);
+  button:hover { background: #4a5568; }
+
+  button.primary {
+    background: var(--highlight);
+    color: #000;
+    font-weight: bold;
   }
 
-  button:disabled {
-    opacity: .45;
-    cursor: not-allowed;
-  }
-
-  #play {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-  }
-
-  #play:hover:not(:disabled) {
-    background: var(--primary-dark);
-    color: #fff;
-  }
-
-  #reset {
-    color: #b91c1c;
-  }
-
-  @media (max-width: 520px) {
-    .card { padding: 22px; }
-    .controls { grid-template-columns: repeat(2, 1fr); }
+  /* 动画类 */
+  .fade-in { animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 </style>
 </head>
 <body>
 
-<main class="card">
-  <h1>Dynamic Solution</h1>
-  <p class="sub">Step-by-step worked example</p>
-
-  <div class="progress"><div id="bar"></div></div>
-
-  <div id="step" class="step"></div>
-
-  <div class="controls">
-    <button id="prev">← Prev</button>
-    <button id="play">▶ Play</button>
-    <button id="next">Next →</button>
-    <button id="reset">Reset</button>
+  <!-- 顶部 -->
+  <div class="top-bar">
+    <div><span class="pill">A</span> 16.3.1 Difference of Squares</div>
+    <div>Math · Grade 8 · Geometry</div>
   </div>
-</main>
+
+  <!-- 主区域 -->
+  <div class="main-content">
+    
+    <!-- 左侧文字区 -->
+    <div class="text-panel">
+      <div id="step-text" class="fade-in">
+        <h2>Chapter 16 · Multiplication Formulas</h2>
+        <h1>Difference of Squares</h1>
+      </div>
+    </div>
+
+    <!-- 右侧 SVG 图形区 -->
+    <div class="visual-panel">
+      <svg viewBox="0 0 400 400" id="svg-canvas">
+        <!-- 这里绘制正方形 -->
+        <rect x="50" y="50" width="300" height="300" fill="#fde68a" id="main-square" opacity="0.9"/>
+        
+        <!-- 标注 a 的横线 -->
+        <line x1="50" y1="30" x2="350" y2="30" stroke="#fff" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+        <text x="200" y="20" fill="#fff" font-size="20" text-anchor="middle" font-style="italic">a</text>
+
+        <!-- 标注 a 的竖线 -->
+        <line x1="370" y1="50" x2="370" y2="350" stroke="#fff" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+        <text x="385" y="200" fill="#fff" font-size="20" text-anchor="middle" font-style="italic">a</text>
+
+        <!-- 中心文本 a^2 -->
+        <text x="200" y="215" fill="#333" font-size="24" text-anchor="middle" font-style="italic" id="area-text">a²</text>
+
+        <!-- 定义箭头 -->
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#fff" />
+          </marker>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 底部控制栏 -->
+  <div class="bottom-bar">
+    
+    <!-- 步骤指示器 -->
+    <div class="progress-track" id="progress">
+      <span class="active">Explore</span>
+      <span>Calculate</span>
+      <span>Find Pattern</span>
+      <span>Write Formula</span>
+      <span>Geometry</span>
+    </div>
+
+    <!-- 按钮 -->
+    <div class="controls">
+      <button onclick="prevStep()">◀ Prev</button>
+      <span id="page-indicator" style="color:#a0aec0; margin: 0 10px;">1 / 5</span>
+      <button class="primary" onclick="nextStep()">Next ▶</button>
+    </div>
+
+  </div>
 
 <script>
-  // 这里就是题目步骤。替换成第 35 题即可。
+  // 定义每一步的英文内容
   const steps = [
-    `<strong>Step 1.</strong> Start with the equation: \\(x^2 - 5x + 6 = 0\\).`,
-    `<strong>Step 2.</strong> Find two numbers that multiply to \\(6\\) and add to \\(-5\\): \\(-2\\) and \\(-3\\).`,
-    `<strong>Step 3.</strong> Factor: \\((x - 2)(x - 3) = 0\\).`,
-    `<strong>Step 4.</strong> Set each factor to zero: \\(x - 2 = 0\\) or \\(x - 3 = 0\\).`,
-    `<strong>Step 5.</strong> Therefore, \\(x = 2\\) or \\(x = 3\\).`
+    {
+      title: "Explore the Area",
+      subtitle: "Chapter 16 · Multiplication Formulas",
+      text: "Area of a Square",
+      svgText: "a²",
+      showSmallSquare: false
+    },
+    {
+      title: "Cut a Small Square",
+      subtitle: "Remove a smaller square from the corner",
+      text: "Subtract Area",
+      svgText: "a² - b²",
+      showSmallSquare: true // 动态显示小正方形
+    },
+    {
+      title: "Rearrange the Shape",
+      subtitle: "Move the pieces to form a rectangle",
+      text: "Form a Rectangle",
+      svgText: "(a+b)(a-b)",
+      showSmallSquare: true
+    }
   ];
 
-  const stepEl = document.getElementById('step');
-  const bar = document.getElementById('bar');
-  const prevBtn = document.getElementById('prev');
-  const playBtn = document.getElementById('play');
-  const nextBtn = document.getElementById('next');
-  const resetBtn = document.getElementById('reset');
+  let currentStep = 0;
 
-  let index = 0;
-  let timer = null;
+  function render() {
+    const step = steps[currentStep];
+    
+    // 更新左侧文字
+    const textDiv = document.getElementById('step-text');
+    textDiv.innerHTML = `
+      <h2>${step.subtitle}</h2>
+      <h1>${step.title}</h1>
+      <p style="font-size: 20px; color: #a0aec0; margin-top: 10px;">${step.text}</p>
+    `;
+    textDiv.classList.remove('fade-in');
+    void textDiv.offsetWidth;
+    textDiv.classList.add('fade-in');
 
-  function render(animate = true) {
-    stepEl.innerHTML = steps[index];
+    // 更新 SVG 里的文字
+    document.getElementById('area-text').textContent = step.svgText;
 
-    if (animate) {
-      stepEl.classList.remove('fade');
-      void stepEl.offsetWidth;
-      stepEl.classList.add('fade');
-    }
+    // 更新底部进度点
+    const spans = document.querySelectorAll('#progress span');
+    spans.forEach((span, index) => {
+      if (index === currentStep) span.classList.add('active');
+      else span.classList.remove('active');
+    });
 
-    if (window.MathJax && MathJax.typesetPromise) {
-      MathJax.typesetPromise([stepEl]);
-    }
-
-    bar.style.width = ((index + 1) / steps.length * 100) + '%';
-    prevBtn.disabled = index === 0;
-    nextBtn.disabled = index === steps.length - 1;
-
-    if (index === steps.length - 1) {
-      stopPlay();
-      playBtn.textContent = '▶ Play';
-    }
+    document.getElementById('page-indicator').textContent = `${currentStep + 1} / ${steps.length}`;
   }
 
-  function next() {
-    if (index < steps.length - 1) {
-      index++;
-      render();
-    } else {
-      stopPlay();
-      playBtn.textContent = '▶ Play';
-    }
-  }
-
-  function prev() {
-    stopPlay();
-    playBtn.textContent = '▶ Play';
-    if (index > 0) {
-      index--;
+  function nextStep() {
+    if (currentStep < steps.length - 1) {
+      currentStep++;
       render();
     }
   }
 
-  function reset() {
-    stopPlay();
-    playBtn.textContent = '▶ Play';
-    index = 0;
-    render();
-  }
-
-  function stopPlay() {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-    }
-  }
-
-  function play() {
-    if (timer) {
-      stopPlay();
-      playBtn.textContent = '▶ Play';
-      return;
-    }
-
-    if (index === steps.length - 1) {
-      index = 0;
+  function prevStep() {
+    if (currentStep > 0) {
+      currentStep--;
       render();
     }
-
-    playBtn.textContent = '⏸ Pause';
-    timer = setInterval(() => {
-      if (index < steps.length - 1) {
-        index++;
-        render();
-      } else {
-        stopPlay();
-        playBtn.textContent = '▶ Play';
-      }
-    }, 1600);
   }
-
-  prevBtn.addEventListener('click', prev);
-  nextBtn.addEventListener('click', next);
-  resetBtn.addEventListener('click', reset);
-  playBtn.addEventListener('click', play);
 
   render();
 </script>
-
 </body>
 </html>
