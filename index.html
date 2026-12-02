@@ -5,52 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Difference of Squares – S2 Mathematics</title>
 <style>
-:root{--bg:#1a202c;--grid:#2d3748;--text:#e2e8f0;--muted:#a0aec0;--hi:#fbbf24;--head:#fff;--ink:#1a202c;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7fafc;--grid:#d9e0e8;--text:#2d3748;--muted:#4a5568;--hi:#b45309;--head:#1a202c;--ink:#1a202c}}
-:root[data-theme="light"]{--bg:#f7fafc;--grid:#d9e0e8;--text:#2d3748;--muted:#4a5568;--hi:#b45309;--head:#1a202c;--ink:#1a202c}
-:root[data-theme="dark"]{--bg:#1a202c;--grid:#2d3748;--text:#e2e8f0;--muted:#a0aec0;--hi:#fbbf24;--head:#fff;--ink:#1a202c}
+:root{--bg:#1a202c;--grid:#2d3748;--line:#232c3b;--text:#e2e8f0;--head:#fff;--hi:#fbbf24;--edge:#fbbf24;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root{--bg:#f7fafc;--grid:#d9e0e8;--line:#e8edf2;--text:#1f2937;--head:#111827;--hi:#b45309;--edge:#b45309}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
-.top{display:flex;justify-content:space-between;padding:12px 20px;font-size:13px;border-bottom:1px solid var(--grid)}
-.pill{background:var(--grid);color:var(--hi);padding:2px 8px;border-radius:99px;margin-right:6px}
-main{flex:1;display:flex;min-height:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px}
-.text{width:42%;padding:40px;display:flex;flex-direction:column;justify-content:center}
-.text h2{font-size:16px;font-weight:400;color:var(--muted);margin-bottom:8px}
-.text h1{font-size:44px;line-height:1.15;color:var(--head);margin-bottom:16px}
-.text p{font-size:19px;line-height:1.5;color:var(--muted)}
-.text p b{color:var(--hi)}
-.vis{width:58%;display:flex;align-items:center;justify-content:center;padding:10px}
-svg{width:100%;max-width:560px;height:auto;overflow:visible}
+.top{display:flex;justify-content:space-between;padding:12px 24px;font-size:15px;border-bottom:1px solid var(--grid)}
+.pill{background:var(--grid);color:var(--hi);padding:2px 10px;border-radius:99px;margin-right:8px;font-weight:700}
+main{flex:1;display:flex;min-height:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px}
+.vis{flex:1.3;min-width:0;min-height:0;padding:16px}
+svg{width:100%;height:100%;display:block}
+.text{flex:1;min-width:0;padding:32px;display:flex;flex-direction:column;justify-content:center}
+.text h2{font-size:clamp(15px,1.5vw,19px);font-weight:500;color:var(--hi);margin-bottom:10px}
+.text h1{font-size:clamp(28px,3.6vw,52px);line-height:1.15;color:var(--head);margin-bottom:18px}
+.text p{font-size:clamp(19px,2vw,26px);line-height:1.5}
+.text b{color:var(--hi)}
 .lbl{opacity:0;transition:opacity .5s}.lbl.on{opacity:1}
 svg text{font-style:italic;font-weight:700;text-anchor:middle;fill:var(--head)}
-svg text.in{fill:#1a202c}
-.piece{transition:transform .9s ease,opacity .6s,x .6s}
-#C{transition:opacity .6s}
-.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--grid)}
-.dots{display:flex;gap:12px;font-size:13px;color:var(--muted)}
-.dots span{display:flex;align-items:center;gap:6px}
-.dots span:before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid currentColor}
-.dots span.on{color:var(--hi)}.dots span.on:before{background:var(--hi)}
-.ctl{display:flex;gap:12px;align-items:center}
-button{background:var(--grid);color:var(--head);border:0;padding:10px 18px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer}
+svg text.in{fill:#111827}
+rect{shape-rendering:crispEdges}
+#B{transition:transform .9s ease;transform-box:fill-box;transform-origin:center}
+#C{transition:opacity .5s}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-top:1px solid var(--grid)}
+.dots{display:flex;gap:18px;font-size:15px;color:var(--text)}
+.dots span{display:flex;align-items:center;gap:8px;opacity:.6}
+.dots span:before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor}
+.dots span.on{color:var(--hi);opacity:1;font-weight:700}.dots span.on:before{background:var(--hi)}
+.ctl{display:flex;gap:14px;align-items:center}
+button{background:var(--grid);color:var(--head);border:0;padding:12px 22px;border-radius:10px;font-size:18px;font-weight:600;cursor:pointer}
 button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-button.p{background:var(--hi);color:#000;font-weight:700}
-button:disabled{opacity:.4;cursor:default}
-#pg{min-width:44px;text-align:center;color:var(--muted);font-size:14px}
+button.p{background:var(--hi);color:#fff}
+@media (prefers-color-scheme:dark){button.p{color:#000}}
+button:disabled{opacity:.35;cursor:default}
+#pg{min-width:50px;text-align:center;font-size:16px}
 .fade{animation:f .4s ease}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.piece,.lbl,#C,.fade{transition:none;animation:none}}
-@media (max-width:768px){
+@media (prefers-reduced-motion:reduce){#B,.lbl,#C,.fade{transition:none;animation:none}}
+@media (max-width:800px){
 .top{display:none}
 main{flex-direction:column}
-.vis{width:100%;height:46%;align-items:flex-end;padding-bottom:6px}
-svg{max-width:340px}
-.text{width:100%;height:54%;padding:14px 20px;text-align:center;justify-content:flex-start;overflow:auto}
-.text h1{font-size:26px;margin-bottom:8px}.text p{font-size:16px}.text h2{font-size:13px}
+.vis{flex:0 0 46%;padding:10px 12px 0}
+.text{flex:1;padding:12px 20px;text-align:center;justify-content:flex-start;overflow:auto}
+.text h1{font-size:28px;margin-bottom:10px}.text p{font-size:19px}.text h2{font-size:15px;margin-bottom:6px}
 .bar{flex-direction:column;gap:12px;padding:12px 16px}
-.dots{width:100%;justify-content:center;gap:10px}.dots span{font-size:0;gap:0}
-.ctl{width:100%;justify-content:space-between}button{flex:1;padding:12px;font-size:16px}
+.dots{width:100%;justify-content:center;gap:12px}.dots span{font-size:0;gap:0}.dots span:before{width:14px;height:14px}
+.ctl{width:100%}button{flex:1;padding:14px}
 }
 </style>
 </head>
@@ -58,24 +57,22 @@ svg{max-width:340px}
 <div class="top"><div><span class="pill">A</span>Difference of Squares</div><div>Mathematics · S2 · Algebraic Identities</div></div>
 <main>
   <div class="vis">
-    <svg viewBox="0 0 500 400" role="img" aria-label="Diagram: a square of side a, with a smaller square of side b removed, rearranged into a rectangle">
-      <rect id="T" x="50" y="50" width="300" height="180" fill="#fde68a"/>
-      <rect id="B" class="piece" x="50" y="230" width="180" height="120" fill="#fde68a" style="transform-box:fill-box;transform-origin:center"/>
-      <rect id="C" x="230" y="230" width="120" height="120" fill="#f87171" opacity="0"/>
-      <line id="cut1" x1="50" y1="230" x2="230" y2="230" stroke="#1a202c" stroke-width="2" opacity="0"/>
-      <line id="cut2" x1="230" y1="230" x2="230" y2="350" stroke="#1a202c" stroke-width="2" opacity="0"/>
+    <svg viewBox="-50 0 570 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A square of side a, with a smaller square of side b removed, rearranged into a rectangle">
+      <rect id="T" x="50" y="60" width="300" height="180" fill="#fde68a"/>
+      <rect id="B" x="50" y="240" width="180" height="120" fill="#fde68a"/>
+      <rect id="C" x="230" y="240" width="120" height="120" fill="#fde68a"/>
 
-      <g class="lbl" data-s="0,1,2,3"><line x1="50" y1="28" x2="350" y2="28" stroke="currentColor" stroke-width="2" style="color:var(--head)"/><text x="200" y="20" font-size="22">a</text></g>
-      <g class="lbl" data-s="0,1,2,3"><line x1="372" y1="50" x2="372" y2="350" stroke="currentColor" stroke-width="2" style="color:var(--head)"/><text x="392" y="208" font-size="22">a</text></g>
-      <text class="lbl in" data-s="0" x="200" y="215" font-size="34">a²</text>
-      <text class="lbl in" data-s="1" x="290" y="300" font-size="26">b²</text>
-      <text class="lbl in" data-s="1" x="150" y="150" font-size="26">a² − b²</text>
-      <text class="lbl in" data-s="2" x="200" y="145" font-size="22">top piece</text>
-      <text class="lbl in" data-s="2" x="140" y="296" font-size="20">bottom piece</text>
-      <text class="lbl in" data-s="4,5" x="200" y="150" font-size="22">(a + b)(a − b)</text>
+      <g class="lbl" data-s="0,1,2,3"><line x1="50" y1="36" x2="350" y2="36" stroke="var(--head)" stroke-width="3"/><text x="200" y="28" font-size="28">a</text></g>
+      <g class="lbl" data-s="0,1,2,3"><line x1="378" y1="60" x2="378" y2="360" stroke="var(--head)" stroke-width="3"/><text x="402" y="220" font-size="28">a</text></g>
+      <text class="lbl in" data-s="0" x="200" y="225" font-size="44">a²</text>
+      <text class="lbl in" data-s="1" x="290" y="310" font-size="34">b²</text>
+      <text class="lbl in" data-s="1" x="150" y="160" font-size="34">a² − b²</text>
+      <text class="lbl in" data-s="2" x="200" y="160" font-size="26">top piece</text>
+      <text class="lbl in" data-s="2" x="140" y="308" font-size="24">bottom piece</text>
+      <text class="lbl in" data-s="4,5" x="200" y="160" font-size="28">(a + b)(a − b)</text>
 
-      <g class="lbl" data-s="4,5"><line x1="50" y1="28" x2="470" y2="28" stroke="currentColor" stroke-width="2" style="color:var(--head)"/><text x="260" y="20" font-size="22">a + b</text></g>
-      <g class="lbl" data-s="4,5"><line x1="28" y1="50" x2="28" y2="230" stroke="currentColor" stroke-width="2" style="color:var(--head)"/><text x="10" y="145" font-size="22">a − b</text></g>
+      <g class="lbl" data-s="4,5"><line x1="50" y1="36" x2="470" y2="36" stroke="var(--head)" stroke-width="3"/><text x="260" y="28" font-size="28">a + b</text></g>
+      <g class="lbl" data-s="4,5"><line x1="30" y1="60" x2="30" y2="240" stroke="var(--head)" stroke-width="3"/><text x="-12" y="160" font-size="28">a − b</text></g>
     </svg>
   </div>
   <div class="text"><div id="txt" class="fade"></div></div>
@@ -94,24 +91,25 @@ var steps=[
  {n:"Subtract",s:"Take away a small square",t:"Remove a square of side b",p:"Cut a small square of side <b>b</b> from the corner. Its area is <b>b²</b>, so the yellow area left is <b>a² − b²</b>."},
  {n:"Cut",s:"Split the L-shape in two",t:"Cut the L-shape into 2 rectangles",p:"The top piece is <b>a</b> by <b>(a − b)</b>. The bottom piece is <b>(a − b)</b> by <b>b</b>."},
  {n:"Move",s:"Rotate and slide",t:"Rearrange the pieces",p:"Turn the bottom piece 90° and place it beside the top piece. No area is lost, so it is still <b>a² − b²</b>."},
- {n:"Pattern",s:"Read the new rectangle",t:"A rectangle with sides (a + b) and (a − b)",p:"Width = a + b. Height = a − b. Area = <b>(a + b)(a − b)</b>."},
+ {n:"Pattern",s:"Read the new rectangle",t:"Sides (a + b) and (a − b)",p:"Width = a + b. Height = a − b. Area = <b>(a + b)(a − b)</b>."},
  {n:"Use it",s:"The identity",t:"a² − b² = (a + b)(a − b)",p:"Try it: 51² − 49² = (51 + 49)(51 − 49) = 100 × 2 = <b>200</b>. Much quicker than squaring!"}
 ];
-var i=0,dots=document.getElementById("dots");
-steps.forEach(function(s){var e=document.createElement("span");e.textContent=s.n;dots.appendChild(e)});
+var i=0;
 function id(x){return document.getElementById(x)}
+steps.forEach(function(s){var e=document.createElement("span");e.textContent=s.n;id("dots").appendChild(e)});
 function render(){
   var s=steps[i],t=id("txt");
   t.innerHTML="<h2>"+s.s+"</h2><h1>"+s.t+"</h1><p>"+s.p+"</p>";
   t.classList.remove("fade");void t.offsetWidth;t.classList.add("fade");
   document.querySelectorAll(".lbl").forEach(function(e){
     e.classList.toggle("on",e.getAttribute("data-s").split(",").indexOf(String(i))>-1)});
-  id("C").setAttribute("opacity",i==1||i==2?"0.9":"0");
-  id("cut1").setAttribute("opacity",i==2?"1":"0");
-  id("cut2").setAttribute("opacity",i==2?"1":"0");
+  var C=id("C");
+  C.setAttribute("fill",i==0?"#fde68a":"#f87171");
+  C.setAttribute("opacity",i<3?"1":"0");
   id("B").style.transform=i>=3?"translate(270px,-150px) rotate(90deg)":"none";
   id("B").setAttribute("fill",i>=2?"#86efac":"#fde68a");
-  id("T").setAttribute("fill",i>=2?"#fde68a":"#fde68a");
+  ["T","B"].forEach(function(k){var r=id(k);
+    r.setAttribute("stroke",i>=2?"#92400e":"none");r.setAttribute("stroke-width","2")});
   document.querySelectorAll("#dots span").forEach(function(e,k){e.classList.toggle("on",k==i)});
   id("pg").textContent=(i+1)+" / "+steps.length;
   id("prev").disabled=i==0;id("next").disabled=i==steps.length-1;
