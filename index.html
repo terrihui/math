@@ -1,188 +1,273 @@
-
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>花子先生門生學習之門</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic Math Solution</title>
+
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']] }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 <style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  :root {
+    --bg: #0f172a;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --border: #e2e8f0;
   }
+
+  * { box-sizing: border-box; }
 
   body {
-    font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
-    background: #f7f1e3;
+    margin: 0;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: var(--text);
   }
 
-  .container {
-    background: #ffffff;
-    width: 100%;
-    max-width: 420px;
-    padding: 35px 30px;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-    position: relative;
-    border: 1px solid #eee;
-  }
-
-  .container::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 6px;
-    background: #d4af37;
-    border-radius: 16px 0 0 16px;
+  .card {
+    width: min(720px, 100%);
+    background: var(--card);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35);
   }
 
   h1 {
-    text-align: center;
-    font-size: 22px;
-    color: #333;
-    margin-bottom: 25px;
+    margin: 0 0 6px;
+    font-size: clamp(22px, 4vw, 32px);
   }
 
-  h2 {
-    font-size: 18px;
-    margin-bottom: 15px;
-    color: #333;
-  }
-
-  input {
-    width: 100%;
-    padding: 12px 14px;
-    margin-bottom: 12px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+  .sub {
+    margin: 0 0 24px;
+    color: var(--muted);
     font-size: 15px;
-    outline: none;
   }
 
-  input:focus {
-    border-color: #d4af37;
+  .progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  #bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    border-radius: inherit;
+    transition: width .35s ease;
+  }
+
+  .step {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: #f8fafc;
+    font-size: clamp(17px, 2.5vw, 21px);
+    line-height: 1.6;
+  }
+
+  .step.fade {
+    animation: fadeUp .35s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 22px;
   }
 
   button {
-    width: 100%;
-    padding: 11px;
-    margin-bottom: 8px;
-    border-radius: 10px;
-    border: none;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 12px 10px;
+    border-radius: 12px;
     font-size: 15px;
-    background: #333;
-    color: white;
+    font-weight: 600;
     cursor: pointer;
+    transition: .2s;
   }
 
-  button:hover {
-    background: #555;
+  button:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-1px);
   }
 
-  #dashboard {
-    display: none;
-    line-height: 1.6;
-    color: #444;
+  button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
   }
 
-  #dashboard p {
-    margin-bottom: 8px;
+  #play {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  #play:hover:not(:disabled) {
+    background: var(--primary-dark);
+    color: #fff;
+  }
+
+  #reset {
+    color: #b91c1c;
+  }
+
+  @media (max-width: 520px) {
+    .card { padding: 22px; }
+    .controls { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
-
 <body>
-  <div class="container">
-    <h1>花子先生門生學習之門</h1>
-    
-    <div id="login-section">
-      <input type="text" id="email" placeholder="輸入你的電郵/帳號" required>
-      <input type="password" id="password" placeholder="輸入密碼" required>
-      <button onclick="login()">登入</button>
-      <button onclick="alert('註冊功能即將開放！');">註冊新帳號</button>
-    </div>
-    
-    <div id="dashboard">
-      <h2>歡迎回來，<span id="user-name"></span>！</h2>
-      <p>你的課程進度：<span id="progress"></span></p>
-      <p>下堂課：<span id="dateList"></span></p>
-      <p>請檢查所有功課已經完成改正</p>
-      <button onclick="logout()">登出</button>
-    </div>
+
+<main class="card">
+  <h1>Dynamic Solution</h1>
+  <p class="sub">Step-by-step worked example</p>
+
+  <div class="progress"><div id="bar"></div></div>
+
+  <div id="step" class="step"></div>
+
+  <div class="controls">
+    <button id="prev">← Prev</button>
+    <button id="play">▶ Play</button>
+    <button id="next">Next →</button>
+    <button id="reset">Reset</button>
   </div>
+</main>
 
-  <script>
-    const allowedAccounts = [
-      { 
-        email: "testing", 
-        password: "123456", 
-        name: "SB",
-        progress: "中英文生字仲有七萬個未背熟",
-        dateList: "父母已經放棄你，唔使再補習"
-      },
-      { 
-        email: "wonghtholden@gmail.com", 
-        password: "123456", 
-        name: "Holden",
-        progress: "英文單詞已全部掌握",
-        dateList: "28/2 星期六 9AM"
-      },
-      { 
-        email: "carlostang921@gmail.com", 
-        password: "11111", 
-        name: "Carlos",
-        progress: "數學練習每日五題未完成",
-        dateList: "28/2 星期六 11AM"
-      },
-      { 
-        email: "terrihui@gmail.com", 
-        password: "terri106", 
-        name: "Terri",
-        progress: "你仲有大把嘢未處理",
-        dateList: "暫時未有新堂"
-      }
-    ];
+<script>
+  // 这里就是题目步骤。替换成第 35 题即可。
+  const steps = [
+    `<strong>Step 1.</strong> Start with the equation: \\(x^2 - 5x + 6 = 0\\).`,
+    `<strong>Step 2.</strong> Find two numbers that multiply to \\(6\\) and add to \\(-5\\): \\(-2\\) and \\(-3\\).`,
+    `<strong>Step 3.</strong> Factor: \\((x - 2)(x - 3) = 0\\).`,
+    `<strong>Step 4.</strong> Set each factor to zero: \\(x - 2 = 0\\) or \\(x - 3 = 0\\).`,
+    `<strong>Step 5.</strong> Therefore, \\(x = 2\\) or \\(x = 3\\).`
+  ];
 
-    function login() {
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value.trim();
+  const stepEl = document.getElementById('step');
+  const bar = document.getElementById('bar');
+  const prevBtn = document.getElementById('prev');
+  const playBtn = document.getElementById('play');
+  const nextBtn = document.getElementById('next');
+  const resetBtn = document.getElementById('reset');
 
-      if (!email || !password) {
-        alert('請輸入電郵和密碼！');
-        return;
-      }
+  let index = 0;
+  let timer = null;
 
-      const user = allowedAccounts.find(acc => 
-        acc.email === email && acc.password === password
-      );
+  function render(animate = true) {
+    stepEl.innerHTML = steps[index];
 
-      if (user) {
-        document.getElementById("user-name").textContent = user.name;
-        document.getElementById("progress").textContent = user.progress;
-        document.getElementById("dateList").textContent = user.dateList;
-        
-        document.getElementById('login-section').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'block';
-        alert(`歡迎回來，${user.name}！登入成功。`);
+    if (animate) {
+      stepEl.classList.remove('fade');
+      void stepEl.offsetWidth;
+      stepEl.classList.add('fade');
+    }
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([stepEl]);
+    }
+
+    bar.style.width = ((index + 1) / steps.length * 100) + '%';
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === steps.length - 1;
+
+    if (index === steps.length - 1) {
+      stopPlay();
+      playBtn.textContent = '▶ Play';
+    }
+  }
+
+  function next() {
+    if (index < steps.length - 1) {
+      index++;
+      render();
+    } else {
+      stopPlay();
+      playBtn.textContent = '▶ Play';
+    }
+  }
+
+  function prev() {
+    stopPlay();
+    playBtn.textContent = '▶ Play';
+    if (index > 0) {
+      index--;
+      render();
+    }
+  }
+
+  function reset() {
+    stopPlay();
+    playBtn.textContent = '▶ Play';
+    index = 0;
+    render();
+  }
+
+  function stopPlay() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function play() {
+    if (timer) {
+      stopPlay();
+      playBtn.textContent = '▶ Play';
+      return;
+    }
+
+    if (index === steps.length - 1) {
+      index = 0;
+      render();
+    }
+
+    playBtn.textContent = '⏸ Pause';
+    timer = setInterval(() => {
+      if (index < steps.length - 1) {
+        index++;
+        render();
       } else {
-        alert('帳號或密碼錯誤！');
+        stopPlay();
+        playBtn.textContent = '▶ Play';
       }
-    }
+    }, 1600);
+  }
 
-    function logout() {
-      document.getElementById('login-section').style.display = 'block';
-      document.getElementById('dashboard').style.display = 'none';
-      document.getElementById('email').value = '';
-      document.getElementById('password').value = '';
-    }
-  </script>
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+  resetBtn.addEventListener('click', reset);
+  playBtn.addEventListener('click', play);
+
+  render();
+</script>
+
 </body>
 </html>
